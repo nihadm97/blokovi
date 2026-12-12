@@ -14,9 +14,31 @@
 .difficulty-dot{width:7px;height:25px;border-radius:5px;flex-shrink:0}.difficulty-0{background:#36a572}.difficulty-1{background:#e7a540}.difficulty-2{background:#d76769}nav button{gap:7px}.wall-marker{background:#eee4d6;border:2px solid #96785e}.mobile-tabs{display:none}#notice-dialog{background:#162238;color:white;border:2px solid #e8a75e;box-shadow:0 25px 70px #0007}#notice-dialog h2{font-size:1.6rem;color:#ffce85}#notice-dialog p{color:#f1f4fa;font-size:1.05rem}#notice-dialog button{background:#516fa6;color:white;border:0;display:block;margin-left:auto}#notice-dialog::backdrop{background:#0d142bc4}
 @media(max-width:980px){.mobile-tabs{display:flex;gap:8px;margin-bottom:12px}.mobile-tabs button{flex:1}.mobile-tabs button[aria-pressed=true]{background:#6b55bc;color:white}.lab{display:block}.code-card{display:none}.mobile-code .scene-card{display:none}.mobile-code .code-card{display:block}.mobile-code .heading,.mobile-code .sidebar{display:none}.mobile-code main{padding-top:12px}.mobile-code #editor{height:max(360px,calc(100dvh - 365px))}.mobile-code .editor-help{padding:9px 12px;font-size:.8rem;min-height:0}.mobile-code .card-heading{min-height:48px;padding:8px 12px}.controls{position:sticky;bottom:0;background:#f5f3fa;padding:10px 0;margin-top:10px;z-index:60}.controls #execution{font-size:.85rem;padding:8px 10px;min-height:0}.world-wrap #world{max-width:470px;margin:auto}.mobile-code .result-row{margin:0}.mobile-code #feedback{display:none}.mobile-code .lab{min-height:0}.sidebar{position:static}#reset-progress{display:none}.editor-tools{flex-wrap:nowrap}}
 @media(min-width:981px){.mobile-code .scene-card,.mobile-code .code-card{display:block}}
+
+#world.carsija{background:#eed1a6}
+.district{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.carsija .tile.grass,.carsija .tile.goal{background:transparent;border:1px solid #523a201a;box-shadow:none}
+.carsija .tile.bump{box-shadow:inset 0 0 0 4px #ef6464}
+.carsija .route-layer{filter:drop-shadow(0 1px 1px #85421180)}
+.carsija .plate-marker{width:calc(94% / var(--grid));height:calc(94% / var(--grid));filter:drop-shadow(0 2px 2px #64331661)}
+.plate-marker svg{width:100%;height:100%}
+#extra-legend svg{width:24px;height:24px;vertical-align:middle}
+.carsija .home-marker{font-size:calc(63cqw / var(--grid));width:calc(92% / var(--grid));height:calc(92% / var(--grid));background:#fff6cc;border:2px solid #efc356}
+.scene-card:has(.carsija) .path-key{background:#dca968;border-color:#ba854b}
+
+.delivery-map .tile.grass,.delivery-map .tile.goal{background:transparent;border:1px solid #523a201a;box-shadow:none}
+.delivery-map .tile.bump{box-shadow:inset 0 0 0 4px #ef6464}
+.delivery-map .route-layer{filter:drop-shadow(0 1px 1px #774e28aa)}
+.delivery-map .package-marker,.delivery-map .delivery-goal{background:#fff6df;border:2px solid #c78949;width:calc(85% / var(--grid));height:calc(85% / var(--grid))}
+.delivery-map .delivery-goal{background:#fff7c7;border-color:#eab333;font-size:calc(54cqw / var(--grid))}
+.delivery-map .map-marker svg{width:87%;height:87%}
+.delivery-map .carried:not(:empty){width:67%;height:67%;right:-20%;bottom:-12%;display:grid;place-items:center;background:#fff6df;border:1px solid #bb8146;border-radius:50%}
+.delivery-map .carried svg{width:92%;height:92%}
+.scene-card:has(.delivery-map) .path-key{background:#dca968;border-color:#ba854b}
+.legend>span svg{width:23px;height:23px;flex:none}
 </style></head>
 <body>
-<header><a href="#" class="brand"><span class="brand-mark">▦</span>Moje programiranje</a><span id="progress">0 / 30 završeno</span></header>
+<header><a href="#" class="brand"><span class="brand-mark">▦</span>Moje programiranje</a><span id="progress">0 / 33 završeno</span></header>
 <div class="workspace"><aside class="sidebar"><span class="overline">TVOJI ZADACI</span><nav id="nav" aria-label="Zadaci"></nav><button id="reset-progress" class="quiet">Ponovi sve zadatke</button></aside>
 <main><div class="heading"><p class="overline" id="eyebrow"></p><h1 id="title"></h1><p id="mission"></p></div>
 <div class="mobile-tabs"><button id="map-tab" aria-pressed="true">Mapa</button><button id="code-tab" aria-pressed="false">Program</button></div><div class="lab"><section class="scene-card"><div class="card-heading"><h2>Robotov svijet</h2><span id="concept" class="tag"></span></div><div class="world-wrap"><div id="world" role="img" aria-label="Mapa robota i cilja"></div></div><div id="scene-state" class="scene-state" aria-live="polite"></div><div class="legend"><span id="path-legend"><i class="path-key"></i>Put</span><span>★ Cilj</span><span id="extra-legend"></span></div><div id="success-overlay" class="success-overlay" hidden tabindex="-1" role="dialog" aria-labelledby="success-title"><h2 id="success-title">Čestitam!</h2><p id="success-text"></p><div class="success-actions"><button id="success-next">Sljedeći zadatak</button><button id="success-stay">Ostani još malo</button></div></div><button id="hint-button" class="quiet" aria-expanded="false">Treba mi pomoć</button><p id="hint" hidden></p></section>
@@ -3064,9 +3086,9 @@ const levels=[
     "id": "Put sa skretanjem"
   },
   {
-    "name": "Ponesi cvijet",
+    "name": "S Baščaršije kući",
     "concept": "Redoslijed",
-    "mission": "Dođi na polje s cvijetom, pokupi ga i nastavi do zvjezdice.",
+    "mission": "Kreni od Sebilja i pokupi porciju ćevapa na Baščaršiji. Zatim je odnesi kući.",
     "start": [
       1,
       3
@@ -3095,7 +3117,7 @@ const levels=[
     ],
     "flowers": [
       [
-        3,
+        2,
         3
       ]
     ],
@@ -3103,11 +3125,12 @@ const levels=[
       "right",
       "pick"
     ],
-    "hint": "Blok „Pokupi cvijet“ dolazi tek nakon koraka kojim robot stane na cvijet.",
+    "hint": "Prvo dovedi robota na polje s porcijom. Zatim dodaj blok „pokupi ćevape“ i nastavi do kuće.",
     "grid": 6,
     "difficulty": 0,
     "group": "Kretanje",
-    "id": "Ponesi cvijet"
+    "id": "Ponesi cvijet",
+    "theme": "carsija"
   },
   {
     "name": "Pronađi grešku",
@@ -3220,6 +3243,65 @@ const levels=[
     "difficulty": 1,
     "group": "Kretanje",
     "id": "Mala dostava"
+  },
+  {
+    "id": "mostar-postcard",
+    "group": "Kretanje",
+    "name": "Razglednica iz Mostara",
+    "difficulty": 1,
+    "concept": "Redoslijed",
+    "grid": 6,
+    "start": [
+      0,
+      3
+    ],
+    "goal": [
+      5,
+      3
+    ],
+    "path": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "packages": [
+      [
+        1,
+        3
+      ]
+    ],
+    "goods": [
+      "card"
+    ],
+    "theme": "mostar",
+    "tools": [
+      "right",
+      "take",
+      "deliver"
+    ],
+    "mission": "Preuzmi razglednicu, prijeđi Stari most preko Neretve i ubaci razglednicu u poštansko sanduče na drugoj obali.",
+    "hint": "Dođi do razglednice i preuzmi je. Nastavi desno preko mosta. Kad stigneš do sandučeta, dodaj blok „ubaci razglednicu“."
   },
   {
     "name": "Tri skretanja",
@@ -3404,6 +3486,83 @@ const levels=[
     "difficulty": 1,
     "group": "FOR",
     "id": "Stepenasti put"
+  },
+  {
+    "id": "bakar-pot",
+    "group": "FOR",
+    "name": "Kod kazandžije",
+    "difficulty": 1,
+    "concept": "FOR",
+    "grid": 8,
+    "start": [
+      1,
+      6
+    ],
+    "goal": [
+      6,
+      2
+    ],
+    "path": [
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "packages": [
+      [
+        3,
+        6
+      ]
+    ],
+    "goods": [
+      "pot"
+    ],
+    "theme": "bakar",
+    "tools": [
+      "repeat",
+      "right",
+      "up",
+      "take",
+      "deliver"
+    ],
+    "mission": "Na Baščaršiji preuzmi bakrenu džezvu kod kazandžije i dostavi je kući. Pokušaj ponovljene korake složiti pomoću FOR-a.",
+    "hint": "Kazandžija izrađuje predmete od bakra. Do džezve su dva koraka desno. Nakon preuzimanja prebroj korake prema gore, a zatim desno."
   },
   {
     "name": "FOR unutar FOR-a",
@@ -3691,6 +3850,92 @@ const levels=[
     "group": "WHILE",
     "difficulty": 1,
     "id": "WHILE do ugla"
+  },
+  {
+    "id": "mostar-banks",
+    "group": "WHILE",
+    "name": "S obale na obalu",
+    "difficulty": 1,
+    "concept": "WHILE",
+    "grid": 8,
+    "start": [
+      7,
+      6
+    ],
+    "goal": [
+      1,
+      1
+    ],
+    "path": [
+      [
+        7,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "packages": [
+      [
+        6,
+        6
+      ]
+    ],
+    "goods": [
+      "card"
+    ],
+    "theme": "mostar",
+    "tools": [
+      "while_path",
+      "while_goal",
+      "left",
+      "up",
+      "take",
+      "deliver"
+    ],
+    "mission": "Kreni s desne obale Neretve. Preuzmi razglednicu kod prvog skretanja, prijeđi Stari most i ubaci je u sanduče. Pokušaj koristiti WHILE za svaki duži dio puta.",
+    "hint": "Kad preuzmeš razglednicu, idi gore dok je put slobodan. Na isti način prijeđi most ulijevo, a zatim idi gore do sandučeta."
   },
   {
     "name": "Dostava oko ugla",
@@ -4178,9 +4423,9 @@ const levels=[
     "id": "Dvije dostave"
   },
   {
-    "name": "Ako ima cvijeta",
+    "name": "Ćevapi za dvoje",
     "concept": "IF",
-    "mission": "Pokupi oba cvijeta i dođi do zvjezdice. IF provjerava ima li cvijeta na robotovom polju. U njega stavi „pokupi cvijet“.",
+    "mission": "Pokupi dvije porcije ćevapa na Baščaršiji pa nastavi do kuće. Pomoću IF provjeri ima li porcije na polju.",
     "start": [
       0,
       3
@@ -4217,7 +4462,7 @@ const levels=[
         3
       ],
       [
-        3,
+        2,
         3
       ]
     ],
@@ -4227,11 +4472,12 @@ const levels=[
       "if_flower",
       "pick"
     ],
-    "hint": "Nakon koraka dodaj IF. Naredba unutar IF-a izvršava se samo ako na polju ima cvijeta. Korak i provjeru možeš ponavljati pomoću FOR-a.",
+    "hint": "Nakon koraka provjeri „IF ovdje su ćevapi“. U taj blok stavi „pokupi ćevape“. Korak i provjeru možeš ponavljati pomoću FOR-a.",
     "grid": 6,
     "difficulty": 0,
     "group": "IF",
-    "id": "Ako ima cvijeta"
+    "id": "Ako ima cvijeta",
+    "theme": "carsija"
   },
   {
     "name": "IF i paket",
@@ -4289,86 +4535,96 @@ const levels=[
     "id": "IF i paket"
   },
   {
-    "name": "Cvjetna staza",
-    "grid": 8,
+    "id": "travnik-cheese",
+    "group": "IF",
+    "name": "S Vlašića na pijacu",
+    "difficulty": 1,
     "concept": "FOR + IF",
-    "mission": "Pokupi četiri cvijeta i nastavi do zvjezdice. IF može provjeravati ima li cvijeta nakon svakog koraka.",
+    "grid": 8,
     "start": [
       0,
-      4
+      2
     ],
     "goal": [
       7,
-      4
+      6
     ],
     "path": [
       [
         0,
-        4
+        2
       ],
       [
         1,
-        4
+        2
       ],
       [
         2,
-        4
+        2
       ],
       [
         3,
-        4
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
       ],
       [
         4,
         4
       ],
       [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
         5,
-        4
+        6
       ],
       [
         6,
-        4
+        6
       ],
       [
         7,
-        4
+        6
       ]
     ],
-    "flowers": [
+    "packages": [
       [
-        1,
-        4
-      ],
-      [
-        3,
-        4
-      ],
-      [
-        5,
-        4
-      ],
-      [
-        6,
-        4
+        2,
+        2
       ]
     ],
+    "goods": [
+      "cheese"
+    ],
+    "theme": "travnik",
     "tools": [
       "repeat",
       "right",
-      "if_flower",
-      "pick"
+      "down",
+      "if_package",
+      "take",
+      "deliver"
     ],
-    "hint": "U svakom ponavljanju prvo napravi korak, pa provjeri cvijet. Provjeri i posljednje polje.",
-    "difficulty": 1,
-    "group": "IF",
-    "id": "Cvjetna staza"
+    "mission": "Preuzmi travnički sir na Vlašiću i odnesi ga na pijacu u Travniku. Dok prolaziš pored katuna, pomoću IF provjeri na kojem je polju sir.",
+    "hint": "Katun je planinsko naselje stočara. U prvoj petlji poslije svakog koraka desno provjeri ima li sira. U IF stavi „preuzmi sir“. Spusti se do skretanja i nastavi prema pijaci."
   },
   {
-    "name": "Vrt u tri reda",
+    "name": "Ručak za cijelu porodicu",
     "grid": 10,
     "concept": "FOR + IF",
-    "mission": "Pokupi svih sedam cvjetova i završi na zvjezdici. Cvjetovi su i na uspravnim dijelovima puta.",
+    "mission": "Kreni od Sebilja i pokupi svih sedam porcija ćevapa među dućanima na Baščaršiji. Dvije su na putu koji vodi prema gore. Zatim nastavi do kuće.",
     "start": [
       1,
       8
@@ -4493,31 +4749,31 @@ const levels=[
     ],
     "flowers": [
       [
-        3,
+        2,
         8
       ],
       [
-        7,
+        4,
         8
       ],
       [
-        8,
-        6
-      ],
-      [
-        5,
+        4,
         5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        1,
+        4
       ],
       [
         1,
         3
       ],
       [
-        4,
-        2
-      ],
-      [
-        7,
+        3,
         2
       ]
     ],
@@ -4529,181 +4785,115 @@ const levels=[
       "if_flower",
       "pick"
     ],
-    "hint": "Poslije svakog koraka provjeri cvijet, čak i kada ideš prema gore. FOR-ovi za različite smjerove idu jedan za drugim.",
+    "hint": "Za svaki pravac složi FOR s odgovarajućim brojem koraka. Nakon svakog koraka provjeri ima li ćevapa pomoću IF-a.",
     "difficulty": 2,
     "group": "IF",
-    "id": "Vrt u tri reda"
+    "id": "Vrt u tri reda",
+    "theme": "carsija"
   },
   {
-    "name": "Velika misija",
-    "grid": 10,
-    "concept": "Završni izazov",
-    "mission": "Dostavi oba paketa na kružnu metu, pokupi oba cvijeta i vrati se na početnu zvjezdicu. Robot nosi samo jedan paket.",
+    "id": "bakar-set",
+    "group": "IF",
+    "name": "Džezva i fildžani",
+    "difficulty": 2,
+    "concept": "FOR + IF",
+    "grid": 8,
     "start": [
-      1,
-      8
+      0,
+      6
     ],
     "goal": [
-      1,
-      8
-    ],
-    "dropoff": [
-      8,
-      1
-    ],
-    "packages": [
-      [
-        3,
-        8
-      ],
-      [
-        6,
-        8
-      ]
-    ],
-    "flowers": [
-      [
-        5,
-        1
-      ],
-      [
-        1,
-        4
-      ]
+      6,
+      2
     ],
     "path": [
       [
-        1,
-        8
-      ],
-      [
-        2,
-        8
-      ],
-      [
-        3,
-        8
-      ],
-      [
-        4,
-        8
-      ],
-      [
-        5,
-        8
-      ],
-      [
-        6,
-        8
-      ],
-      [
-        7,
-        8
-      ],
-      [
-        8,
-        8
-      ],
-      [
-        8,
-        7
-      ],
-      [
-        8,
+        0,
         6
-      ],
-      [
-        8,
-        5
-      ],
-      [
-        8,
-        4
-      ],
-      [
-        8,
-        3
-      ],
-      [
-        8,
-        2
-      ],
-      [
-        8,
-        1
-      ],
-      [
-        7,
-        1
-      ],
-      [
-        6,
-        1
-      ],
-      [
-        5,
-        1
-      ],
-      [
-        4,
-        1
-      ],
-      [
-        3,
-        1
-      ],
-      [
-        2,
-        1
-      ],
-      [
-        1,
-        1
-      ],
-      [
-        1,
-        2
-      ],
-      [
-        1,
-        3
-      ],
-      [
-        1,
-        4
-      ],
-      [
-        1,
-        5
       ],
       [
         1,
         6
       ],
       [
-        1,
-        7
+        2,
+        6
       ],
       [
-        1,
-        8
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
       ]
     ],
+    "packages": [
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "goods": [
+      "pot",
+      "cups"
+    ],
+    "theme": "bakar",
     "tools": [
       "repeat",
       "right",
-      "left",
       "up",
-      "down",
+      "left",
+      "if_package",
       "take",
-      "deliver",
-      "if_flower",
-      "pick"
+      "deliver"
     ],
-    "hint": "Prvo planiraj dvije dostave. Nakon druge dostave vrati se gornjim i lijevim dijelom puta, gdje su cvjetovi. Provjeri cvijet nakon svakog koraka na povratku.",
-    "difficulty": 2,
-    "group": "IF",
-    "id": "Velika misija"
+    "mission": "Odnesi džezvu kući pa se vrati po fildžane iz gornjeg reda dućana. Dostavi ih u istu kuću. Robot može nositi samo jednu narudžbu.",
+    "hint": "Pomoću IF provjeri čeka li te narudžba na polju. Nakon prve dostave idi od kuće ulijevo do fildžana. Preuzmi ih, vrati se desno i dostavi ih."
   },
   {
     "name": "Dva izbora",
@@ -4890,7 +5080,7 @@ const levels=[
     "id": "Robot bira put"
   },
   {
-    "name": "Stepenice s cvjetovima",
+    "name": "Stepenicama do kuće",
     "grid": 10,
     "concept": "IF / ELSE + IF",
     "start": [
@@ -4950,15 +5140,15 @@ const levels=[
     "flowers": [
       [
         2,
+        8
+      ],
+      [
+        3,
         7
       ],
       [
-        4,
-        5
-      ],
-      [
-        5,
-        4
+        3,
+        6
       ]
     ],
     "tools": [
@@ -4970,11 +5160,12 @@ const levels=[
       "while_goal",
       "repeat"
     ],
-    "mission": "Pokupi tri cvijeta na stepenicama i završi na zvjezdici. Biraj smjer pomoću IF / ELSE, pa provjeri cvijet običnim IF-om.",
-    "hint": "Prvo izaberi i napravi korak. Tek zatim provjeri ima li cvijeta na novom polju.",
+    "mission": "Pokupi tri porcije ćevapa na Baščaršiji pa se popni stepenicama do kuće. Biraj smjer pomoću IF / ELSE.",
+    "hint": "Ako je put desno slobodan, idi desno. Inače idi gore. Nakon oba izbora običnim IF-om provjeri ima li ćevapa na novom polju.",
     "group": "IF / ELSE",
     "difficulty": 1,
-    "id": "Stepenice s cvjetovima"
+    "id": "Stepenice s cvjetovima",
+    "theme": "carsija"
   },
   {
     "name": "Otvoreno dvorište",
@@ -5193,6 +5384,237 @@ let lastSelectedId=null;
 let index=0,loading=false,iterator=null,timer=null,state,steps=0,done=new Set(),programs={};
 try{const v4=localStorage.getItem('moje-programiranje-v4'),v3=localStorage.getItem('moje-programiranje-v3'),v2=localStorage.getItem('moje-programiranje-v2');const saved=JSON.parse(v4||v3||v2||localStorage.getItem('moje-programiranje-v1')||'{}');const target=n=>levels.findIndex(l=>l.id===(v4?n:(v3?v3Names:v2?v2Names:legacyNames)[Number(n)]));done=new Set((saved.done||[]).map(target).filter(n=>n>=0));for(const [k,v] of Object.entries(saved.programs||{})){const n=target(k);if(n>=0)programs[n]=v;}}catch{}
 const L=()=>levels[index],key=p=>p.join(','),same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+// Keep the original task and Blockly IDs so saved solutions work across themes.
+const carsija=()=>L().theme==='carsija';
+const plateSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true">
+<ellipse cx="40" cy="45" rx="38" ry="30" fill="#707d91"/>
+<ellipse cx="40" cy="41" rx="38" ry="30" fill="#fffdfa" stroke="#d2dcdf" stroke-width="2"/>
+<ellipse cx="40" cy="41" rx="33" ry="25" fill="#e4ebef" stroke="#79a6c4" stroke-width="1.6"/>
+<path d="M9 39Q5 22 24 12Q48 1 65 17Q72 25 67 36L35 46Z" fill="#d59339" stroke="#ad6228" stroke-width="1.6"/>
+<path d="M10 34Q9 18 30 11Q51 5 63 19L64 25Q33 18 10 34" fill="#ffdc86"/>
+<path d="M16 23Q35 12 55 14M25 14L32 24M39 10L46 22M53 13L58 23" fill="none" stroke="#efad4f" stroke-width="3" stroke-linecap="round"/>
+<g transform="rotate(-23 39 41)" stroke-linecap="round">
+${[0,1,2,3].map((j)=>`<g transform="translate(${[21,16,15,20][j]} ${24+j*9.6})">
+<rect x="0" y="0" rx="5" width="${[39,46,45,37][j]}" height="10" stroke="#642d1c" stroke-width="1.7" fill="#843b1d"/>
+<path d="M5 4L${[34,41,40,32][j]} 4" stroke="#c97136" stroke-width="5.7"/>
+<path d="M5 2.5H10M16 2.5H21M28 2.5H31" stroke="#efaa66" stroke-width="1.8"/>
+<path d="M12 1L10 5M25 4L23 8M32 1L31 4" stroke="#703019" stroke-width="2.2"/></g>`).join('')}</g>
+<g fill="#fffdfb" stroke="#c6aabc" stroke-width="1.2"><path d="M55 56l5-6 5 4-4 6zM60 61l5-7 5 4-5 6zM49 62l5-7 6 5-5 6zM65 48l6 1-1 6-6-1z"/></g>
+<path d="M12 45Q4 44 7 36Q14 35 15 42Q17 34 22 37Q24 44 15 45L18 51Z" fill="#559533"/>
+</svg>`;
+const plateURI='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(plateSVG);
+for(const type of ['pick','if_flower']){
+ const original=Blockly.Blocks[type].init;
+ Blockly.Blocks[type].init=function(){
+  if(!carsija())return original.call(this);
+  this.jsonInit(type==='pick'?{message0:'%1 pokupi ćevape',args0:[{type:'field_image',src:plateURI,width:22,height:22,alt:'Ćevapi'}],colour:315,previousStatement:null,nextStatement:null,tooltip:'Pokupi porciju na polju na kojem stoji robot.'}:
+   {message0:'IF ovdje su ćevapi %1 %2',args0:[{type:'input_dummy'},{type:'input_statement',name:'DO'}],colour:20,previousStatement:null,nextStatement:null,tooltip:'Naredbe se izvršavaju samo ako na ovom polju ima ćevapa.'});
+ };
+}
+function carsijaLegend(){
+ const themed=carsija();
+ $('#world').classList.toggle('carsija',themed);
+ $('#path-legend').nextElementSibling.textContent=themed?'🏡 Kuća':'★ Cilj';
+ if(themed)$('#extra-legend').innerHTML=plateSVG+'Ćevapi';
+ const old=$('#world .district');
+ if(old)old.remove();
+}
+function landscape(l){
+ const n=l.grid,step=600/n,x=(l.start[0]+.5)*step,y=l.start[1]*step;
+ const winding=l.path.length>15,stairsRoute=n===10&&!winding;
+ const sx=Math.max(70,x),sy=y-7,scale=n===10?.66:1.13;
+ const art=(id,x,y,size=1)=>`<use href="#cs-${id}" transform="translate(${x} ${y}) scale(${size})"/>`;
+ const trees=winding?[[390,85,.85],[556,96,1],[460,102,.55],[372,266,.91],[448,263,.64],[434,454,.78],[560,589,.72]]:stairsRoute?[[312,117,1],[376,135,.74],[498,98,1],[562,179,.68],[510,277,1.1],[567,348,.78],[412,411,.98],[490,440,.77],[562,530,1.12],[378,558,.94]]:[[370,100,.96],[458,158,1.16],[555,113,.87],[531,269,.82],[412,276,.65],[368,522,1.06],[479,558,.77],[555,500,.96]];
+ const shops=winding?[[65,110,.84],[170,104,.8],[193,457,.77],[285,450,.78],[179,276,.75],[270,281,.76]]:stairsRoute?[[71,158,1.04],[190,163,.91],[77,273,.96],[198,262,.78],[81,355,.76],[231,584,.8]]:[[60,132,.98],[178,116,.93],[263,259,.82],[87,540,1.15],[221,532,.93]];
+ const points=l.path.map(([a,b])=>[(a+.5)*step,(b+.5)*step].join(',')).join(' ');
+ return `<svg class="district" viewBox="0 0 600 600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>${districtDefs(stairsRoute)}</defs>
+ <rect width="600" height="600" fill="url(#cs-ground)"/><rect width="600" height="600" mask="url(#cs-paving)" fill="url(#cs-stone)"/>
+ <path d="${stairsRoute?'M0 0H600V600H520Q480 130 0 72Z':'M340 0H600V600H280Q415 260 340 0Z'}" fill="url(#cs-field)"/>
+ ${shops.map(v=>art('shop',...v)).join('')}${trees.map(v=>art('tree',...v)).join('')}
+ ${art('sebilj',sx,sy,scale)}
+ <polyline points="${points}" stroke="#a26d42" stroke-opacity=".38" stroke-width="${step*.75}" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+ <polyline points="${points}" stroke="#dca968" stroke-width="${step*.68}" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+ </svg>`;
+}
+
+function districtDefs(stairsRoute){return `
+ <linearGradient id="cs-ground" x1="0" y1="${stairsRoute?1:0}" x2="1" y2="0">
+ <stop stop-color="#cf9871"/><stop offset=".4" stop-color="#e7c19a"/><stop offset=".55" stop-color="#cbd18a"/><stop offset=".7" stop-color="#92cf79"/><stop offset="1" stop-color="#60b578"/></linearGradient>
+ <pattern id="cs-stone" width="36" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H36M0 12H36M0 24H36M18 0V12M0 12V24M36 12V24" fill="none" stroke="#83503c" stroke-width="1.4" opacity=".33"/><rect x="2" y="2" width="14" height="8" rx="2" fill="#fff9da" opacity=".3"/></pattern>
+ <linearGradient id="cs-fade" x1="0" y1="${stairsRoute?1:0}" x2="1" y2="0"><stop offset=".35" stop-color="white"/><stop offset=".61" stop-color="black"/></linearGradient>
+ <mask id="cs-paving"><rect width="600" height="600" fill="url(#cs-fade)"/></mask>
+ <pattern id="cs-field" width="83" height="74" patternUnits="userSpaceOnUse"><path d="M16 23l-4-6m4 6 1-8m-1 8 6-5M63 55l-3-5m3 5 5-6" stroke="#408e4d" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".48"/><circle cx="41" cy="60" r="2.6" fill="#fffcca"/><circle cx="46" cy="56" r="2" fill="#ffdd68"/></pattern>
+ <g id="cs-tree">
+ <ellipse cy="-5" rx="32" ry="9" fill="#346e3e" opacity=".22"/><path d="M0-42V-9" stroke="#875337" stroke-width="9" stroke-linecap="round"/>
+ <path d="M-4-17Q-40-18-30-46Q-32-65-18-72Q-13-91 3-90Q20-89 22-68Q34-58 29-43Q37-18 4-17Z" fill="#378451" stroke="#36784a" stroke-width="2"/>
+ <ellipse cx="-4" cy="-57" rx="25" ry="30" fill="#5cad52"/><ellipse cx="-10" cy="-66" rx="15" ry="19" fill="#8ace5d"/><path d="M-19-70Q-16-79-9-79" fill="none" stroke="#b7e581" stroke-width="5" stroke-linecap="round"/></g>
+ <g id="cs-shop" stroke-linejoin="round"><ellipse cy="-4" rx="58" ry="9" fill="#875238" opacity=".24"/>
+ <rect x="-47" y="-60" width="94" height="55" rx="3" fill="#f8e1b6" stroke="#955d3d" stroke-width="3"/>
+ <path d="M-39-6V-44H-12V-6M-4-41H39V-15H-4Z" fill="#654536" stroke="#ab693d" stroke-width="4"/>
+ <path d="M1-34H34V-21H1Z" fill="#87a6a0"/><path d="M11-35V-21M24-35V-21" stroke="#684431" stroke-width="3"/>
+ <path d="M-57-51L-32-86H29L57-51Z" fill="#bd5833" stroke="#8b462e" stroke-width="3"/>
+ <path d="M-47-63H45M-38-75H36M-26-85L-43-52M-12-85L-20-52M2-85V-52M16-85L25-52M27-85L45-52" stroke="#e18953" stroke-width="3"/>
+ <path d="M-54-51H54" stroke="#653d2d" stroke-width="6"/><path d="M-5-46H39L45-32H-10Z" fill="#fff0c0"/><path d="M0-46L-3-32M13-46V-32M26-46L28-32M37-46L41-32" stroke="#b84931" stroke-width="6"/></g>
+ <g id="cs-sebilj" stroke-linejoin="round">
+ <ellipse cy="-7" rx="63" ry="11" fill="#714427" opacity=".25"/>
+ <path d="M-56-6H56L49-16H-49Z" fill="#e8d1ad" stroke="#986f55" stroke-width="2"/>
+ <path d="M-45-15H45L38-25H-38Z" fill="#fff0ca" stroke="#9b7355" stroke-width="2"/>
+ <path d="M-36-99H36V-30L19-23H-19L-36-30Z" fill="#a86432" stroke="#6d4127" stroke-width="3"/>
+ <path d="M-20-96H20V-24H-20Z" fill="#e3a75c" stroke="#76432b" stroke-width="3"/>
+ <path d="M-14-61V-79Q0-102 14-79V-61ZM-32-63V-83L-25-85V-62ZM25-62V-85L32-83V-63Z" fill="#48362b" stroke="#f5c477" stroke-width="2"/>
+ <path d="M-12-79L6-61M-4-85L13-68M6-85L-13-66M12-79L-6-61M-13-72H13M0-88V-61" fill="none" stroke="#d08c48" stroke-width="2"/>
+ <path d="M-13-27V-44Q0-63 13-44V-27" fill="#ffdf99" stroke="#8e5028" stroke-width="3"/><circle cy="-42" r="4" fill="#554532"/><path d="M0-39V-31" stroke="#6cc5d5" stroke-width="3"/><path d="M-14-32H14L10-23H-10Z" fill="#f3e3bd" stroke="#8e755a" stroke-width="2"/>
+ <path d="M-56-103L-36-91H36L56-103Z" fill="#754124" stroke="#65371e" stroke-width="3"/>
+ <path d="M-58-103Q-36-110-32-121Q-26-142 0-145Q26-142 32-121Q36-110 58-103Z" fill="#408f87" stroke="#355e58" stroke-width="3"/>
+ <path d="M-38-105Q-23-112-22-126Q-17-140 0-144Q-10-137-10-124L-16-105Z" fill="#81c3ab"/>
+ <path d="M0-145V-104M0-145Q21-139 21-124L35-104M0-145Q-21-139-21-124L-35-104" fill="none" stroke="#28675e" stroke-width="2"/>
+ <path d="M0-144V-160" stroke="#654737" stroke-width="3"/><circle cy="-154" r="4" fill="#f5be51" stroke="#9f6825"/></g>`;}
+
+// Shared illustrations for the map, toolbox, legend and the robot's cargo.
+const cargoSVG=(body)=>`<svg viewBox="0 0 72 72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
+const artIcons={
+ card:cargoSVG(`<g transform="rotate(-11 36 36)">
+ <rect x="4" y="13" width="64" height="49" rx="5" fill="#b39464"/>
+ <rect x="4" y="10" width="64" height="49" rx="5" fill="#fffcef" stroke="#d8b67e" stroke-width="2"/>
+ <rect x="9" y="15" width="54" height="35" rx="2" fill="#6dd0f0"/><circle cx="48" cy="24" r="6.5" fill="#ffd457"/>
+ <path d="M9 35L20 23L34 38L41 32L54 39L63 29V50H9" fill="#479585"/><path d="M9 39H63V50H9" fill="#269fc2"/>
+ <path d="M12 47L12 33Q36 21 60 33V47H54Q36 21 18 47Z" fill="#fff0cf" stroke="#ae855c" stroke-width="1.7"/>
+ <path d="M13 35V27H20V33M52 33V27H59V36" fill="#ffefcb" stroke="#947350" stroke-width="1.6"/>
+ <path d="M11 27L16 21L22 27ZM50 27L55 21L61 27" fill="#ad4a37"/><path d="M12 54H32" stroke="#deac75" stroke-width="2"/></g>`),
+ pot:cargoSVG(`<path d="M35 29L62 8Q68 5 68 12L39 36" fill="#803811" stroke="#71331d" stroke-width="3"/><path d="M43 26L64 10" stroke="#f9bc69" stroke-width="3"/>
+ <path d="M5 21L14 24L36 23Q34 32 41 39Q52 52 47 61Q29 70 7 61Q2 53 10 40Q17 29 5 21" fill="#af4d24" stroke="#813614" stroke-width="2.5"/>
+ <path d="M10 46Q18 34 16 27L32 26Q31 35 41 46L44 59Q27 66 10 59Z" fill="#ea8941"/>
+ <path d="M19 30Q20 40 13 50V58L21 60L24 31" fill="#ffd68b"/>
+ <path d="M15 32Q26 36 36 32M9 45Q27 51 44 45M7 56Q28 63 47 56" fill="none" stroke="#8c3e1c" stroke-width="2.6"/>
+ <path d="M9 49L14 54L19 50L25 56L31 51L37 55L43 49" stroke="#ffe2a1" stroke-width="2" fill="none"/>
+ <path d="M5 20L13 21Q23 15 38 21Q41 27 25 28Q16 28 5 20" fill="#672f1f" stroke="#f6ad60" stroke-width="3"/>
+ <path d="M19 16Q14 12 20 6M28 14Q23 10 29 4" fill="none" stroke="#f7f5ee" stroke-width="3"/>`),
+ cups:cargoSVG([0,1].map(i=>`<g transform="translate(${i?3:27} ${i?19:4})">
+ <ellipse cx="21" cy="39" rx="20" ry="7" fill="#ae572c"/><ellipse cx="21" cy="37" rx="20" ry="6" fill="#f1ad5d" stroke="#a35730" stroke-width="1.5"/>
+ <path d="M5 12Q5 33 15 37H27Q37 32 37 12Z" fill="#f6fcff" stroke="#99a6b3" stroke-width="2"/>
+ <path d="M7 18Q21 24 35 18M12 31Q21 34 30 31" fill="none" stroke="#2686aa" stroke-width="2"/>
+ <path d="M21 21L26 26L21 31L16 26Z" fill="#217e9d"/><circle cx="21" cy="26" r="2" fill="#ffd178"/>
+ <ellipse cx="21" cy="12" rx="16" ry="6" fill="#7f4527" stroke="#fff" stroke-width="3"/><path d="M12 12Q18 8 26 11" fill="none" stroke="#d6a165" stroke-width="2"/></g>`).join('')),
+ cheese:cargoSVG(`<ellipse cx="36" cy="53" rx="34" ry="12" fill="#9c6034"/><ellipse cx="36" cy="49" rx="34" ry="12" fill="#dc9953" stroke="#b47940" stroke-width="2"/>
+ <path d="M9 27L46 14L63 24V46L28 57L9 48Z" fill="#f4d68e" stroke="#bf8e51" stroke-width="2"/>
+ <path d="M9 27L28 37V57L9 48" fill="#e6bd73"/><path d="M9 27L44 13L63 24L28 37Z" fill="#fff9df" stroke="#e2c484" stroke-width="1.6"/>
+ <path d="M28 37L63 24V44L28 56" fill="#fff0c0"/><path d="M44 32V50M21 22L40 32" stroke="#d9b36e" stroke-width="1.5"/>
+ <g fill="#dfbd7c"><circle cx="34" cy="43" r="2.3"/><circle cx="39" cy="48" r="1.4"/><circle cx="50" cy="41" r="2.4"/><circle cx="57" cy="32" r="1.8"/><circle cx="19" cy="42" r="2.8"/></g>
+ <path d="M25 25Q24 12 14 11Q10 22 25 25Q22 12 35 8Q39 20 25 25" fill="#499241"/>`),
+ market:cargoSVG(`<path d="M12 21H60V63H12Z" fill="#935131"/><path d="M16 29H56V46H16" fill="#ffe6b6"/><path d="M10 47H62V62H10Z" fill="#d48c4b" stroke="#935131" stroke-width="2"/><path d="M19 51V60M30 51V60M41 51V60M52 51V60" stroke="#ae6b36" stroke-width="2"/>
+ <path d="M5 26L14 9H58L67 26Z" fill="#fff5d0"/>${Array.from({length:5},(_,i)=>`<path d="M${14+8.8*i} 9h8.8L${5+12.4*(i+1)} 26q-6 12-12.4 0Z" fill="${i%2?'#fff1c3':'#eb5546'}"/>`).join('')}
+ <circle cx="24" cy="41" r="6" fill="#69a645"/><circle cx="36" cy="41" r="6" fill="#e84433"/><circle cx="48" cy="41" r="6" fill="#ffa229"/>`)
+};
+const cargoInfo={
+ card:['Razglednica','razglednicu','razglednice'],pot:['Džezva','džezvu','džezve'],cups:['Fildžani','fildžane','fildžana'],cheese:['Sir','sir','sira']
+};
+function goodsAt(p){return L().goods?.[packages().findIndex(q=>same(p,q))];}
+function cargoText(type){
+ const item=L().goods[0],single=L().goods.length===1;
+ if(type==='if_package')return single?'IF ovdje je sir':'IF ovdje je narudžba';
+ return (type==='take'?'preuzmi ':item==='card'?'ubaci ':'dostavi ')+(single?cargoInfo[item][1]:'narudžbu');
+}
+function goalIcon(){return L().theme==='travnik'?artIcons.market:L().theme==='mostar'?'📮':'🏡';}
+function goalName(){return ({mostar:'Sanduče',bakar:'Kuća',travnik:'Pijaca'})[L().theme];}
+for(const type of ['take','deliver','if_package']){
+ const original=Blockly.Blocks[type].init;
+ Blockly.Blocks[type].init=function(){
+  if(!L().goods)return original.call(this);
+  const text=cargoText(type),base={previousStatement:null,nextStatement:null};
+  if(type==='if_package')return this.jsonInit({...base,message0:text+' %1 %2',args0:[{type:'input_dummy'},{type:'input_statement',name:'DO'}],colour:20});
+  const icon=type==='deliver'?goalIcon():L().goods.length===1?artIcons[L().goods[0]]:'🛍️';
+  const pic=icon.startsWith('<svg')?{message0:'%1 '+text,args0:[{type:'field_image',src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icon),width:21,height:21,alt:''}]}:{message0:icon+' '+text};
+  this.jsonInit({...base,...pic,colour:type==='take'?260:330});
+ };
+}
+function cargoLegend(){
+ const w=$('#world');w.classList.toggle('delivery-map',!!L().goods);
+ if(!L().goods)return;
+ $('#path-legend').nextElementSibling.innerHTML=goalIcon()+' '+goalName();
+ $('#extra-legend').innerHTML=L().goods.map(id=>artIcons[id]+cargoInfo[id][0]).join(' ');
+}
+function cargoHint(){
+ if(!state.carrying)return 'Prvo preuzmi '+(L().goods.length===1?cargoInfo[L().goods[0]][1]:'narudžbu')+'.';
+ return 'Odnesi '+cargoInfo[state.cargo][1]+' '+({mostar:'do poštanskog sandučeta.',travnik:'do pijace.',bakar:'do kuće.'})[L().theme];
+}
+
+function deliveryMap(l){
+ const u=600/l.grid,pts=l.path.map(([x,y])=>[(x+.5)*u,(y+.5)*u].join(',')).join(' ');
+ const use=(id,x,y,s=1)=>`<use href="#cs-${id}" transform="translate(${x} ${y}) scale(${s})"/>`;
+ const scatter=(name,items)=>items.map(coords=>use(name,...coords)).join('');
+ const trees=items=>scatter('tree',items),shops=items=>scatter('shop',items);
+ const road=(color='#dca968')=>`<polyline points="${pts}" fill="none" stroke="#95612f" stroke-opacity=".45" stroke-width="${u*.73}" stroke-linecap="round" stroke-linejoin="round"/>
+ <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${u*.65}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const defs=`<g id="cs-pine">
+ <ellipse cy="-4" rx="31" ry="8" fill="#2c602c" opacity=".22"/>
+ <path d="M0-7V-51" stroke="#864c2d" stroke-width="10"/>
+ <path d="M-34-15L0-80L34-15Q0-6-34-15" fill="#236955"/><path d="M-29-37L0-93L29-37Q0-26-29-37" fill="#30825f"/><path d="M-22-57L0-105L22-57Q0-47-22-57" fill="#459d68"/><path d="M-22-57L0-105L-6-62L5-58Z" fill="#7fbe65"/></g>
+ <g id="cs-sheep"><ellipse rx="24" ry="6" fill="#294e32" opacity=".22"/><path d="M-14-1V-17M9-1V-16" stroke="#553e38" stroke-width="5"/>
+ <path d="M-21-13Q-33-26-18-31Q-14-46-1-39Q9-46 16-33Q30-29 18-12Q12-5 0-10Q-13-4-21-13" fill="#fffae9" stroke="#dfdac5" stroke-width="3"/>
+ <path d="M7-30Q-2-34 0-26L8-23Q13-6 24-15L29-26Q39-25 32-33L23-34Z" fill="#514744"/><path d="M8-31Q6-42 17-38Q27-42 29-31" fill="#fff9e7"/><circle cx="15" cy="-25" r="2" fill="white"/><circle cx="23" cy="-25" r="2" fill="white"/></g>
+ <g id="cs-cottage"><ellipse cy="-3" rx="50" ry="9" fill="#39502e" opacity=".28"/>
+ <rect x="-34" y="-52" width="68" height="49" rx="2" fill="#ffefc6" stroke="#8c5a39" stroke-width="3"/>
+ <path d="M13-60V-84H24V-46" fill="#895135"/><path d="M-46-39L0-94L46-39L38-37L0-77L-38-37Z" fill="#574239"/><path d="M-34-40L0-80L34-40" fill="#ae6437"/><path d="M-10-2V-35H9V-2M-9-48V-61H9V-48" fill="#724631"/>
+ <path d="M-28-31H-16V-16H-28ZM16-31H28V-16H16Z" fill="#8ac2cf" stroke="#76452a" stroke-width="3"/></g>`;
+ function mostar(){
+  const y=3.5*u;
+  const ripple=Array.from({length:17},(_,i)=>`<path d="M${221+i*53%105} ${14+i*35}q8 5 16 0t16 0" fill="none" stroke="#a3f4df" stroke-width="4" stroke-linecap="round" opacity=".65"/>`).join('');
+  const tower=(x)=>`<g transform="translate(${x} ${y-u*.29})">
+   <path d="M-35 0L-30-82H30L35 0Z" fill="#d6bc91" stroke="#9e8465" stroke-width="3"/>
+   <path d="M-28-79H16L19-2H-31Z" fill="#f6e2bb"/><path d="M-30-60H30M-32-26H31M-20-60V-80M20-60V-26M-15-26V-3" fill="none" stroke="#b69573" stroke-width="2" opacity=".65"/>
+   <path d="M-40-79L0-116L40-79Z" fill="#6a6b71" stroke="#505055" stroke-width="3"/><path d="M-36-81L0-112L-5-81" fill="#949498"/>
+   <path d="M-14 0V-24Q0-45 14-24V0M-17-45V-60H-9V-45M7-45V-60H15V-45" fill="#665446"/>
+   </g>`;
+  const banks='M195-10Q161 75 201 165T185 349Q205 420 178 530L196 610H402Q436 515 392 424Q373 395 408 290T398 111L412-10Z';
+  return `<rect width="600" height="600" fill="#dfcfab"/><rect width="600" height="600" fill="url(#cs-stone)" opacity=".48"/>
+  <path d="${banks}" fill="#2bb5af" stroke="#ac946f" stroke-width="32"/><path d="${banks}" fill="#28b4b1" stroke="#f7e9c4" stroke-width="21"/>
+  <path d="${banks}" fill="#28b4b1" stroke="#83e2cd" stroke-width="9"/>
+  <path d="M265-10Q215 95 269 203T241 423T252 610H352Q302 500 330 400T327 193T350-10Z" fill="#109caa" opacity=".58"/>${ripple}
+  ${u===100?shops([[60,116,.88],[143,154,.58],[474,102,.8],[550,141,.7],[57,523,.89],[500,552,1]])+
+    trees([[61,259,.93],[135,568,.9],[536,263,.9],[538,452,.64]]):
+    shops([[45,87,.66],[543,110,.86],[83,435,.92],[138,558,.64],[552,385,.72]])+
+    trees([[41,200,.63],[158,90,.8],[553,213,.71],[51,551,.96],[569,566,.7],[444,567,.7]])}
+  ${tower(199)}${tower(401)}${road('#ceb08c')}
+  <g transform="translate(0 ${y})">
+  <path d="M174 16H426V107H392C373 33 227 33 208 107H174Z" fill="#317671" opacity=".38" transform="translate(0 10)"/>
+  <path d="M164 10L300 -4L436 10V113H389C360 20 240 20 211 113H164Z" fill="#c5aa81" stroke="#907855" stroke-width="3"/>
+  <path d="M164 43L300 30L436 43M165 66H224M376 66H436M165 88H206M394 88H436M183 43V66M198 66V88M183 88V112M417 43V66M402 66V88M417 88V112" stroke="#9f845f" fill="none" stroke-width="2"/>
+  <path d="M200 112C226 8 374 8 400 112" stroke="#8f795c" stroke-width="24" fill="none"/>
+  <path d="M200 112C226 8 374 8 400 112" stroke="#ffebc4" stroke-width="18" stroke-dasharray="14 2.8" fill="none"/>
+  <path d="M159 -27L300 -46L441 -27V36L300 19L159 36Z" fill="#f4dfb5" stroke="#9b8569" stroke-width="3"/>
+  <path d="M159 -20L300 -38L441 -20V28L300 12L159 28Z" fill="#bca382"/>
+  <path d="M161-21L300-39L439-21M161 28L300 12L439 28" stroke="#fff3d9" fill="none" stroke-width="6"/>
+  </g>`;
+ }
+ function highlands(){
+  return `<rect width="600" height="600" fill="#acdff1"/>
+  <path d="M0 83L99 16L164 70L269 7L367 85L455 18L600 107V200H0Z" fill="#739cb0"/>
+  <path d="M48 51L99 16L143 53L104 40L92 56L79 39ZM212 42L269 7L329 55L278 32L255 47L252 30ZM417 48L455 18L503 48L462 36L444 49L435 38Z" fill="#f6fbf9"/>
+  <path d="M0 105Q141 39 258 100T600 76V600H0Z" fill="#70ad66"/>
+  <path d="M0 120Q96 84 263 137T600 100V600H0Z" fill="#a9d979"/>
+  <path d="M0 244Q194 196 362 309T600 262V600H0Z" fill="#82c270"/>
+  <path d="M0 436Q233 291 430 418L600 370V600H0Z" fill="#90ce78"/>
+  <rect y="132" width="600" height="468" fill="url(#cs-field)"/>
+  ${scatter('pine',[[40,129,.8],[256,136,.73],[296,139,.51],[513,192,1.1],[565,206,.82],[42,363,.88],[85,375,.67],[190,462,1.04],[234,481,.68],[55,569,.95]])}
+  ${scatter('cottage',[[126,139,.93],[200,142,.69],[436,243,1],[521,378,.91],[433,389,.68],[120,531,.91]])}
+  ${scatter('sheep',[[137,310,.93],[204,271,.7],[227,349,.91],[118,385,.69],[455,310,.82]])}
+  <path d="M382 449Q438 414 600 412V600H390Z" fill="#e7cda4"/><path d="M382 449Q438 414 600 412V600H390Z" fill="url(#cs-stone)"/>
+  ${shops([[452,589,.68],[545,590,.8]])}${road()}`;
+ }
+ function bazaar(){
+  const double=l.goods.length===2;
+  return `<rect width="600" height="600" fill="url(#cs-ground)"/><rect width="600" height="600" fill="url(#cs-stone)" mask="url(#cs-paving)"/>
+  <path d="M372 0H600V600H348Q434 300 372 0" fill="url(#cs-field)"/>
+  ${use('sebilj',81,417,1.1)}
+  ${shops(double?[[64,135,.9],[183,139,.94],[291,125,.84],[191,423,.94],[305,421,.94],[264,324,.78]]:[[63,134,.9],[181,126,.83],[286,123,.67],[180,301,.64],[187,422,.84],[343,418,.76]])}
+  ${trees(double?[[423,105,.91],[533,122,1.1],[566,331,.82],[398,382,.87],[574,550,.65]]:[[416,118,.93],[535,102,.77],[552,353,1.02],[429,366,.74],[486,538,1.13],[554,554,.7]])}
+  ${road()}`;
+ }
+ const scenery=l.theme==='mostar'?mostar():l.theme==='travnik'?highlands():bazaar();
+ return `<svg class="district" viewBox="0 0 600 600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>${districtDefs(false)}${defs}</defs>${scenery}</svg>`;
+}
+
 function persist(){try{localStorage.setItem('moje-programiranje-v4',JSON.stringify({done:[...done].map(i=>levels[i].id),programs:Object.fromEntries(Object.entries(programs).map(([i,p])=>[levels[i].id,p]))}));}catch{}}
 function saveProgram(){if(loading)return;programs[index]=Blockly.serialization.workspaces.save(ws);persist();}
 function nav(){ $('#nav').innerHTML=levels.map((l,i)=>(i===0||levels[i-1].group!==l.group?'<span class="nav-group">'+l.group+'</span>':'')+'<button data-level="'+i+'" class="'+(i===index?'active ':'')+(done.has(i)?'done':'')+'" '+(i===index?'aria-current="step"':'')+'><span class="difficulty-dot difficulty-'+l.difficulty+'" aria-label="Težina '+(l.difficulty+1)+' od 3"></span><span class="nav-number">'+(done.has(i)?'✓':i+1)+'</span>'+l.name+'</button>').join('');$$('[data-level]').forEach(b=>b.onclick=()=>loadLevel(+b.dataset.level));$('#progress').textContent=done.size+' / '+levels.length+' završeno';}
@@ -5206,16 +5628,18 @@ function hideSuccess(){$('#success-overlay').hidden=true;}
 function resetScene(){hideSuccess();state={pos:[...L().start],flowers:new Set((L().flowers||[]).map(key)),packages:new Set(packages().map(key)),picked:0,carrying:false,delivered:false,deliveredCount:0,trail:[[...L().start]],bump:null};steps=0;draw();}
 function newBlock(type){const b=ws.newBlock(type);b.initSvg();b.render();return b;}
 function initialProgram(){ws.clear();const start=newBlock('start');start.setDeletable(false);start.setMovable(false);start.moveBy(compactLayout.matches?35:215,35);let tail=start;for(const type of L().starter||[]){const b=newBlock(type);tail.nextConnection.connect(b.previousConnection);tail=b;}}
-function loadLevel(i){if(state)saveProgram();stop(false);index=i;lastSelectedId=null;loading=true;Blockly.Events.disable();ws.clear();ws.updateToolbox({kind:'flyoutToolbox',contents:L().tools.map(type=>({kind:'block',type}))});try{if(programs[i])Blockly.serialization.workspaces.load(programs[i],ws);else initialProgram();if(ws.getBlocksByType('start',false).length!==1)initialProgram();}catch{initialProgram();}for(const b of ws.getBlocksByType('start',false)){b.setDeletable(false);b.setMovable(false);}Blockly.Events.enable();loading=false;nav();$('#eyebrow').textContent=`Zadatak ${i+1} od ${levels.length} · ${L().group} · ${L().grid} × ${L().grid}`;$('#title').textContent=L().name;$('#mission').textContent=L().mission;$('#concept').textContent=L().concept;$('#extra-legend').textContent=[L().flowers?'🌸 Cvijet':'',packages().length?'📦 Paket':'',L().dropoff?'🎯 Dostava':''].filter(Boolean).join(' · ');$('#hint').textContent=L().hint;$('#path-legend').hidden=!!L().free;$('#notice-dialog').close();setMobileView(false);$('#hint').hidden=true;$('#hint-button').setAttribute('aria-expanded','false');$('#next').hidden=true;feedback();resetScene();$('#execution').textContent='Robot čeka tvoj program.';count();requestAnimationFrame(()=>{Blockly.svgResize(ws);focusProgram();});}
+function loadLevel(i){if(state)saveProgram();stop(false);index=i;lastSelectedId=null;loading=true;Blockly.Events.disable();ws.clear();ws.updateToolbox({kind:'flyoutToolbox',contents:L().tools.map(type=>({kind:'block',type}))});try{if(programs[i])Blockly.serialization.workspaces.load(programs[i],ws);else initialProgram();if(ws.getBlocksByType('start',false).length!==1)initialProgram();}catch{initialProgram();}for(const b of ws.getBlocksByType('start',false)){b.setDeletable(false);b.setMovable(false);}Blockly.Events.enable();loading=false;nav();$('#eyebrow').textContent=`Zadatak ${i+1} od ${levels.length} · ${L().group} · ${L().grid} × ${L().grid}`;$('#title').textContent=L().name;$('#mission').textContent=L().mission;$('#concept').textContent=L().concept;$('#extra-legend').textContent=[L().flowers?'🌸 Cvijet':'',packages().length?'📦 Paket':'',L().dropoff?'🎯 Dostava':''].filter(Boolean).join(' · ');carsijaLegend();cargoLegend();$('#hint').textContent=L().hint;$('#path-legend').hidden=!!L().free;$('#notice-dialog').close();setMobileView(false);$('#hint').hidden=true;$('#hint-button').setAttribute('aria-expanded','false');$('#next').hidden=true;feedback();resetScene();$('#execution').textContent='Robot čeka tvoj program.';count();requestAnimationFrame(()=>{Blockly.svgResize(ws);focusProgram();});}
 function count(){$('#block-count').textContent=`${ws.getAllBlocks(false).filter(b=>b.type!=='start').length} blokova`;}
 function draw(){const world=$('#world'),n=L().grid;world.style.setProperty('--grid',n);if(!world.querySelector('.terrain'))world.innerHTML='<div class="terrain"></div><svg class="route-layer" aria-hidden="true"></svg><div class="markers" aria-hidden="true"></div><div class="entity robot" aria-hidden="true">🤖<span class="carried"></span></div>';
+ if(L().goods&&!world.querySelector('.district'))world.insertAdjacentHTML('afterbegin',deliveryMap(L()));
+ if(carsija()&&!world.querySelector('.district'))world.insertAdjacentHTML('afterbegin',landscape(L()));
  let tiles='',markers='';function marker(p,icon,kind){return '<span class="map-marker '+kind+'" style="left:'+((p[0]+.5)/n*100)+'%;top:'+((p[1]+.5)/n*100)+'%">'+icon+'</span>';}
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const p=[x,y],goal=same(p,L().goal),wall=(L().rocks||[]).some(q=>same(q,p));let cls=goal?'goal':'grass';if(state.bump&&same(p,state.bump))cls+=' bump';tiles+='<div class="tile '+cls+'">'+''+'</div>';}
- markers+=marker(L().goal,'⭐','goal-marker');if(L().dropoff&&!same(L().dropoff,L().goal))markers+=marker(L().dropoff,'🎯','drop-marker');for(const p of L().rocks||[])markers+=marker(p,'🧱','wall-marker');
- for(const k of state.flowers)markers+=marker(k.split(',').map(Number),'🌸','flower-marker');for(const k of state.packages)markers+=marker(k.split(',').map(Number),'📦','package-marker');
+ markers+=L().goods?marker(L().goal,goalIcon(),'delivery-goal'):marker(L().goal,carsija()?'🏡':'⭐',carsija()?'home-marker':'goal-marker');if(L().dropoff&&!same(L().dropoff,L().goal))markers+=marker(L().dropoff,'🎯','drop-marker');for(const p of L().rocks||[])markers+=marker(p,'🧱','wall-marker');
+ for(const k of state.flowers)markers+=marker(k.split(',').map(Number),carsija()?plateSVG:'🌸',carsija()?'plate-marker':'flower-marker');for(const k of state.packages){const p=k.split(',').map(Number);markers+=marker(p,L().goods?artIcons[goodsAt(p)]:'📦','package-marker');}
  world.querySelector('.terrain').innerHTML=tiles;world.querySelector('.markers').innerHTML=markers;const route=world.querySelector('.route-layer');route.setAttribute('viewBox','0 0 '+n+' '+n);route.innerHTML=L().free?'':'<polyline points="'+L().path.map(p=>(p[0]+.5)+','+(p[1]+.5)).join(' ')+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".12" stroke-dasharray=".16 .13" stroke-linejoin="round"/>';
- const entity=world.querySelector('.entity');entity.style.left=((state.pos[0]+.11)/n*100)+'%';entity.style.top=((state.pos[1]+.11)/n*100)+'%';entity.querySelector('.carried').textContent=state.carrying?'📦':'';world.setAttribute('aria-label','Robot: kolona '+(state.pos[0]+1)+', red '+(state.pos[1]+1)+'. Cilj: kolona '+(L().goal[0]+1)+', red '+(L().goal[1]+1)+'.');
- const status=[];if(L().flowers)status.push('Cvjetovi: '+state.picked+' / '+L().flowers.length);if(packages().length)status.push('Dostavljeno: '+state.deliveredCount+' / '+packages().length+(state.carrying?' · Nosi paket':''));$('#scene-state').textContent=status.length?status.join(' · '):'Pređeno polja: '+(state.trail.length-1);}
+ const entity=world.querySelector('.entity');entity.style.left=((state.pos[0]+.11)/n*100)+'%';entity.style.top=((state.pos[1]+.11)/n*100)+'%';entity.querySelector('.carried').innerHTML=state.carrying?(artIcons[state.cargo]||'📦'):'';world.setAttribute('aria-label',(L().goods?packages().map((p,i)=>state.packages.has(key(p))?cargoInfo[L().goods[i]][0]+', kolona '+(p[0]+1)+', red '+(p[1]+1)+'. ':'').join('')+goalName()+'. ':'')+(carsija()?'Od Baščaršije do kuće. Ćevapi na poljima: '+[...state.flowers].map(k=>k.split(',').map(Number).map(v=>v+1).join(', ')).join(' / ')+'. ':'')+'Robot: kolona '+(state.pos[0]+1)+', red '+(state.pos[1]+1)+'. Cilj: kolona '+(L().goal[0]+1)+', red '+(L().goal[1]+1)+'.');
+ const status=[];if(L().flowers)status.push((carsija()?'Pokupljene porcije: ':'Cvjetovi: ')+state.picked+' / '+L().flowers.length);if(packages().length)status.push('Dostavljeno: '+state.deliveredCount+' / '+packages().length+(state.carrying?' · Nosi '+(state.cargo?cargoInfo[state.cargo][1]:'paket'):''));$('#scene-state').textContent=status.length?status.join(' · '):'Pređeno polja: '+(state.trail.length-1);}
 function highlight(id){ws.highlightBlock(id);const active=id&&ws.getBlockById(id);if(active){const r=active.getSvgRoot().getBoundingClientRect(),area=$('#editor').getBoundingClientRect(),top=area.top+(compactLayout.matches?ws.getFlyout().getHeight():0)+12;if(area.width&&area.height&&(r.top<top||r.top>area.bottom-60))ws.scroll(ws.scrollX,ws.scrollY+top+18-r.top);}for(const b of ws.getAllBlocks(false))b.getSvgRoot()?.classList.toggle('executing-block',b.id===id);}
 
 function stop(message=true){clearInterval(timer);timer=null;iterator=null;document.body.classList.remove('running');$('#stop').disabled=true;$('#run').disabled=false;$('#step').disabled=false;highlight(null);if(message)$('#execution').textContent='Zaustavljeno. Novo pokretanje kreće od početka.';}
@@ -5224,11 +5648,11 @@ function checkBlocks(){const roots=ws.getTopBlocks(false),start=roots.find(b=>b.
 function* execute(block,depth=0){if(depth>12)throw Error('Program ima previše petlji jednu unutar druge. Provjeri raspored blokova.');while(block){if(block.type==='repeat'){const n=Number(block.getFieldValue('TIMES'));for(let j=0;j<n;j++){yield {id:block.id,type:'control',label:'FOR: ponavljanje '+(j+1)+' od '+n};yield* execute(block.getInputTargetBlock('DO'),depth+1);}}
 else if(block.type==='while_goal'||block.type==='while_path'){const condition=()=>block.type==='while_goal'?!same(state.pos,L().goal):canMove(block.getFieldValue('DIR'));while(condition()){if(!block.getInputTargetBlock('DO'))throw Error('WHILE nema naredbi unutra. Dodaj naredbu koja mijenja položaj robota ili uslov petlje.');const before=JSON.stringify([state.pos,state.picked,state.deliveredCount,state.carrying]);yield {id:block.id,type:'control',label:'WHILE: uslov vrijedi, nastavi ponavljanje.'};yield* execute(block.getInputTargetBlock('DO'),depth+1);if(before===JSON.stringify([state.pos,state.picked,state.deliveredCount,state.carrying])&&condition())throw Error('WHILE stalno provjerava isti uslov, a ništa se ne mijenja. Dodaj odgovarajuće kretanje unutar petlje.');}yield {id:block.id,type:'control',label:'WHILE: uslov više ne vrijedi. Ponavljanje prestaje.'};}
 else if(block.type==='if_path'){const open=canMove(block.getFieldValue('DIR'));yield {id:block.id,type:'control',label:open?'IF: put je slobodan.':'ELSE: taj put nije slobodan.'};yield* execute(block.getInputTargetBlock(open?'DO':'ELSE'),depth+1);}
-else if(block.type==='if_flower'||block.type==='if_package'){const isFlower=block.type==='if_flower',present=isFlower?state.flowers.has(key(state.pos)):state.packages.has(key(state.pos));yield {id:block.id,type:'control',label:present?(isFlower?'Ima cvijeta: izvrši naredbe unutra.':'Ima paketa: izvrši naredbe unutra.'):(isFlower?'Nema cvijeta: preskoči naredbe unutra.':'Nema paketa: preskoči naredbe unutra.')};if(present)yield* execute(block.getInputTargetBlock('DO'),depth+1);}
-else yield {id:block.id,type:block.type,label:labels[block.type]};block=block.getNextBlock();}}
+else if(block.type==='if_flower'||block.type==='if_package'){const isFlower=block.type==='if_flower',present=isFlower?state.flowers.has(key(state.pos)):state.packages.has(key(state.pos));yield {id:block.id,type:'control',label:present?(isFlower?(carsija()?'Ovdje su ćevapi. Izvrši naredbe unutar bloka.':'Ima cvijeta: izvrši naredbe unutra.'):L().goods?'Narudžba je ovdje. Izvrši naredbe unutar bloka.':'Ima paketa: izvrši naredbe unutra.'):(isFlower?(carsija()?'Nema ćevapa. Preskoči naredbe unutar bloka.':'Nema cvijeta: preskoči naredbe unutra.'):L().goods?'Ovdje nema narudžbe. Preskoči naredbe unutar bloka.':'Nema paketa: preskoči naredbe unutra.')};if(present)yield* execute(block.getInputTargetBlock('DO'),depth+1);}
+else yield {id:block.id,type:block.type,label:L().goods&&['take','deliver'].includes(block.type)?cargoText(block.type):carsija()&&block.type==='pick'?'pokupi ćevape':labels[block.type]};block=block.getNextBlock();}}
 function prepare(){stop(false);feedback();$('#next').hidden=true;resetScene();try{iterator=execute(checkBlocks());document.body.classList.add('running');$('#stop').disabled=false;return true;}catch(e){fail(e.message);return false;}}
-function finish(){stop(false);let message='';if(!same(state.pos,L().goal))message='Program je završen, ali robot nije na zvjezdici. Provjeri redoslijed i broj koraka.';else if(state.flowers.size)message='Robot je stigao, ali nije pokupio sve cvjetove.';else if(packages().length&&!state.delivered)message='Nisu dostavljeni svi paketi. Preuzmi ih i istovari na označenom mjestu.';if(message){$('#execution').textContent='Pogledaj gdje je robot završio.';feedback(message,'bad');showNotice(message);return;}done.add(index);saveProgram();nav();$('#execution').textContent='Zadatak je uspješno završen.';const result=done.size===levels.length?'Svih 30 zadataka je završeno!':'Zadatak „'+L().name+'“ je uspješno riješen.';feedback(result,'good');$('#next').hidden=index===levels.length-1;$('#success-text').textContent=result;$('#success-next').hidden=index===levels.length-1;setMobileView(false);$('#success-overlay').hidden=false;$('#success-overlay').focus({preventScroll:true});}
-function tick(){if(!iterator)return;try{const next=iterator.next();if(next.done){finish();return;}if(++steps>400)throw Error('Program izvršava previše naredbi. Smanji broj ponavljanja.');const c=next.value;highlight(c.id);$('#execution').textContent=c.label;if(c.type==='control')return;const delta={right:[1,0],left:[-1,0],up:[0,-1],down:[0,1]}[c.type];if(delta){const p=[state.pos[0]+delta[0],state.pos[1]+delta[1]];if(!walkable(p)){state.bump=p;draw();fail((L().rocks||[]).some(q=>same(q,p))?'Robot je naišao na cigle. Promijeni put i zaobiđi prepreku.':L().free?'Ova naredba vodi izvan mape. Promijeni smjer prije ruba.':'Ova naredba vodi robota s označenog puta. Promijeni ili ukloni označeni blok.',c.id);return;}state.pos=p;state.trail.push([...p]);}else if(c.type==='pick'){if(!state.flowers.has(key(state.pos))){fail('Na ovom polju nema cvijeta. Pokupi ga tek kad robot stane na cvijet.',c.id);return;}state.flowers.delete(key(state.pos));state.picked++;}else if(c.type==='take'){if(!state.packages.has(key(state.pos))||state.carrying){fail(state.carrying?'Robot već nosi jedan paket. Prvo ga istovari na mjestu dostave.':'Na ovom polju nema paketa. Dovedi robota na polje s paketom prije preuzimanja.',c.id);return;}state.packages.delete(key(state.pos));state.carrying=true;}else if(c.type==='deliver'){if(!state.carrying||!same(state.pos,destination())){fail('Za dostavu robot treba nositi paket i stajati na mjestu dostave.',c.id);return;}state.carrying=false;state.deliveredCount++;state.delivered=state.deliveredCount===packages().length;}draw();}catch(e){fail(e.message);}}
+function finish(){stop(false);let message='';if(!same(state.pos,L().goal))message=L().goods?'Robot još nije stigao '+({mostar:'do sandučeta.',travnik:'do pijace.',bakar:'do kuće.'})[L().theme]+' Provjeri smjer i broj koraka.':carsija()?'Robot još nije stigao kući. Provjeri redoslijed i broj koraka.':'Program je završen, ali robot nije na zvjezdici. Provjeri redoslijed i broj koraka.';else if(state.flowers.size)message=carsija()?'Robot je stigao kući, ali nije pokupio sve porcije ćevapa.':'Robot je stigao, ali nije pokupio sve cvjetove.';else if(packages().length&&!state.delivered)message=L().goods?(state.carrying?'Dodaj blok „'+cargoText('deliver')+'“ kada robot stigne na cilj.':'Još treba dostaviti '+cargoInfo[goodsAt([...state.packages][0].split(',').map(Number))][1]+'.'):'Nisu dostavljeni svi paketi. Preuzmi ih i istovari na označenom mjestu.';if(message){$('#execution').textContent='Pogledaj gdje je robot završio.';feedback(message,'bad');showNotice(message);return;}done.add(index);saveProgram();nav();$('#execution').textContent='Zadatak je uspješno završen.';const result=done.size===levels.length?'Završio/la si sve zadatke!':'Zadatak „'+L().name+'“ je uspješno riješen.';feedback(result,'good');$('#next').hidden=index===levels.length-1;$('#success-text').textContent=result;$('#success-next').hidden=index===levels.length-1;setMobileView(false);$('#success-overlay').hidden=false;$('#success-overlay').focus({preventScroll:true});}
+function tick(){if(!iterator)return;try{const next=iterator.next();if(next.done){finish();return;}if(++steps>400)throw Error('Program izvršava previše naredbi. Smanji broj ponavljanja.');const c=next.value;highlight(c.id);$('#execution').textContent=c.label;if(c.type==='control')return;const delta={right:[1,0],left:[-1,0],up:[0,-1],down:[0,1]}[c.type];if(delta){const p=[state.pos[0]+delta[0],state.pos[1]+delta[1]];if(!walkable(p)){state.bump=p;draw();fail(L().theme==='mostar'&&[L().grid/2-1,L().grid/2].includes(p[0])&&p[1]!==3?'Neretvu možeš prijeći samo preko Starog mosta. Prati označeni put.':(L().rocks||[]).some(q=>same(q,p))?'Robot je naišao na cigle. Promijeni put i zaobiđi prepreku.':L().free?'Ova naredba vodi izvan mape. Promijeni smjer prije ruba.':'Ova naredba vodi robota s označenog puta. Promijeni ili ukloni označeni blok.',c.id);return;}state.pos=p;state.trail.push([...p]);}else if(c.type==='pick'){if(!state.flowers.has(key(state.pos))){fail(carsija()?'Ovdje nema ćevapa. Prvo dovedi robota na polje s porcijom.':'Na ovom polju nema cvijeta. Pokupi ga tek kad robot stane na cvijet.',c.id);return;}state.flowers.delete(key(state.pos));state.picked++;}else if(c.type==='take'){if(!state.packages.has(key(state.pos))||state.carrying){fail(L().goods?(state.carrying?'Robot već nosi '+cargoInfo[state.cargo][1]+'. Prvo završi tu dostavu.':'Na ovom polju nema '+(L().goods.length===1?cargoInfo[L().goods[0]][2]:'narudžbe')+'. Provjeri gdje je robot stao.'):state.carrying?'Robot već nosi jedan paket. Prvo ga istovari na mjestu dostave.':'Na ovom polju nema paketa. Dovedi robota na polje s paketom prije preuzimanja.',c.id);return;}state.cargo=goodsAt(state.pos);state.packages.delete(key(state.pos));state.carrying=true;}else if(c.type==='deliver'){if(!state.carrying||!same(state.pos,destination())){fail(L().goods?cargoHint():'Za dostavu robot treba nositi paket i stajati na mjestu dostave.',c.id);return;}state.carrying=false;state.cargo=null;state.deliveredCount++;state.delivered=state.deliveredCount===packages().length;}draw();}catch(e){fail(e.message);}}
 $('#run').onclick=()=>{if(!iterator&&!prepare())return;setMobileView(false);clearInterval(timer);$('#run').disabled=true;$('#step').disabled=true;tick();if(iterator)timer=setInterval(tick,550);};
 $('#step').onclick=()=>{if(timer)return;if(!iterator&&!prepare())return;tick();};$('#stop').onclick=()=>stop();
 $('#success-next').onclick=()=>$('#next').click();$('#success-stay').onclick=()=>{hideSuccess();$('#run').focus({preventScroll:true});};$('#success-overlay').onkeydown=e=>{if(e.key==='Escape'){hideSuccess();$('#run').focus({preventScroll:true});}};
