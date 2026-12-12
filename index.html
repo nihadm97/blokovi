@@ -36,6 +36,7 @@
 .delivery-map .carried svg{width:92%;height:92%}
 .scene-card:has(.delivery-map) .path-key{background:#dca968;border-color:#ba854b}
 .legend>span svg{width:23px;height:23px;flex:none}
+#path-legend[hidden]{display:none}
 </style></head>
 <body>
 <header><a href="#" class="brand"><span class="brand-mark">▦</span>Moje programiranje</a><span id="progress">0 / 33 završeno</span></header>
@@ -3044,7 +3045,8 @@ const levels=[
   {
     "name": "Put sa skretanjem",
     "concept": "Redoslijed",
-    "mission": "Prati označeni put do zvjezdice. Složi kretanje udesno, pa prema gore.",
+    "mission": "Dovedi robota do zvjezdice. Zatim pokušaj stići do nje drugim putem.",
+    "free": true,
     "start": [
       1,
       4
@@ -3079,7 +3081,7 @@ const levels=[
       "right",
       "up"
     ],
-    "hint": "Robot prvo prelazi vodoravni dio puta. Tek na uglu treba krenuti prema gore.",
+    "hint": "Prebroj koliko polja trebaš ići desno, a koliko gore. Za drugi put promijeni redoslijed koraka.",
     "grid": 6,
     "difficulty": 0,
     "group": "Kretanje",
