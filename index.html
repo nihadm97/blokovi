@@ -39,7 +39,7 @@
 #path-legend[hidden]{display:none}
 </style></head>
 <body>
-<header><a href="#" class="brand"><span class="brand-mark">▦</span>Moje programiranje</a><span id="progress">0 / 33 završeno</span></header>
+<header><a href="#" class="brand"><span class="brand-mark">▦</span>Moje programiranje</a><span id="progress">0 / 37 završeno</span></header>
 <div class="workspace"><aside class="sidebar"><span class="overline">TVOJI ZADACI</span><nav id="nav" aria-label="Zadaci"></nav><button id="reset-progress" class="quiet">Ponovi sve zadatke</button></aside>
 <main><div class="heading"><p class="overline" id="eyebrow"></p><h1 id="title"></h1><p id="mission"></p></div>
 <div class="mobile-tabs"><button id="map-tab" aria-pressed="true">Mapa</button><button id="code-tab" aria-pressed="false">Program</button></div><div class="lab"><section class="scene-card"><div class="card-heading"><h2>Robotov svijet</h2><span id="concept" class="tag"></span></div><div class="world-wrap"><div id="world" role="img" aria-label="Mapa robota i cilja"></div></div><div id="scene-state" class="scene-state" aria-live="polite"></div><div class="legend"><span id="path-legend"><i class="path-key"></i>Put</span><span>★ Cilj</span><span id="extra-legend"></span></div><div id="success-overlay" class="success-overlay" hidden tabindex="-1" role="dialog" aria-labelledby="success-title"><h2 id="success-title">Čestitam!</h2><p id="success-text"></p><div class="success-actions"><button id="success-next">Sljedeći zadatak</button><button id="success-stay">Ostani još malo</button></div></div><button id="hint-button" class="quiet" aria-expanded="false">Treba mi pomoć</button><p id="hint" hidden></p></section>
@@ -3088,6 +3088,52 @@ const levels=[
     "id": "Put sa skretanjem"
   },
   {
+    "name": "Ponesi cvijet",
+    "concept": "Redoslijed",
+    "mission": "Dođi na polje s cvijetom, pokupi ga i nastavi do zvjezdice.",
+    "start": [
+      1,
+      3
+    ],
+    "goal": [
+      4,
+      3
+    ],
+    "path": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "flowers": [
+      [
+        3,
+        3
+      ]
+    ],
+    "tools": [
+      "right",
+      "pick"
+    ],
+    "hint": "Blok „Pokupi cvijet“ dolazi tek nakon koraka kojim robot stane na cvijet.",
+    "grid": 6,
+    "difficulty": 0,
+    "group": "Kretanje",
+    "id": "flower-3"
+  },
+  {
     "name": "S Baščaršije kući",
     "concept": "Redoslijed",
     "mission": "Kreni od Sebilja i pokupi porciju ćevapa na Baščaršiji. Zatim je odnesi kući.",
@@ -4537,6 +4583,82 @@ const levels=[
     "id": "IF i paket"
   },
   {
+    "name": "Cvjetna staza",
+    "grid": 8,
+    "concept": "FOR + IF",
+    "mission": "Pokupi četiri cvijeta i nastavi do zvjezdice. IF može provjeravati ima li cvijeta nakon svakog koraka.",
+    "start": [
+      0,
+      4
+    ],
+    "goal": [
+      7,
+      4
+    ],
+    "path": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ]
+    ],
+    "flowers": [
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "tools": [
+      "repeat",
+      "right",
+      "if_flower",
+      "pick"
+    ],
+    "hint": "U svakom ponavljanju prvo napravi korak, pa provjeri cvijet. Provjeri i posljednje polje.",
+    "difficulty": 1,
+    "group": "IF",
+    "id": "Cvjetna staza"
+  },
+  {
     "id": "travnik-cheese",
     "group": "IF",
     "name": "S Vlašića na pijacu",
@@ -4898,6 +5020,177 @@ const levels=[
     "hint": "Pomoću IF provjeri čeka li te narudžba na polju. Nakon prve dostave idi od kuće ulijevo do fildžana. Preuzmi ih, vrati se desno i dostavi ih."
   },
   {
+    "name": "Velika misija",
+    "grid": 10,
+    "concept": "Završni izazov",
+    "mission": "Dostavi oba paketa na kružnu metu, pokupi oba cvijeta i vrati se na početnu zvjezdicu. Robot nosi samo jedan paket.",
+    "start": [
+      1,
+      8
+    ],
+    "goal": [
+      1,
+      8
+    ],
+    "dropoff": [
+      8,
+      1
+    ],
+    "packages": [
+      [
+        3,
+        8
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "flowers": [
+      [
+        5,
+        1
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "path": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "tools": [
+      "repeat",
+      "right",
+      "left",
+      "up",
+      "down",
+      "take",
+      "deliver",
+      "if_flower",
+      "pick"
+    ],
+    "hint": "Prvo planiraj dvije dostave. Nakon druge dostave vrati se gornjim i lijevim dijelom puta, gdje su cvjetovi. Provjeri cvijet nakon svakog koraka na povratku.",
+    "difficulty": 2,
+    "group": "IF",
+    "id": "Velika misija"
+  },
+  {
     "name": "Dva izbora",
     "concept": "IF / ELSE",
     "start": [
@@ -5080,6 +5373,93 @@ const levels=[
     "difficulty": 1,
     "group": "IF / ELSE",
     "id": "Robot bira put"
+  },
+  {
+    "name": "Stepenice s cvjetovima",
+    "grid": 10,
+    "concept": "IF / ELSE + IF",
+    "start": [
+      1,
+      8
+    ],
+    "goal": [
+      6,
+      3
+    ],
+    "path": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "flowers": [
+      [
+        2,
+        7
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    "tools": [
+      "right",
+      "up",
+      "if_path",
+      "if_flower",
+      "pick",
+      "while_goal",
+      "repeat"
+    ],
+    "mission": "Pokupi tri cvijeta na stepenicama i završi na zvjezdici. Biraj smjer pomoću IF / ELSE, pa provjeri cvijet običnim IF-om.",
+    "hint": "Prvo izaberi i napravi korak. Tek zatim provjeri ima li cvijeta na novom polju.",
+    "group": "IF / ELSE",
+    "difficulty": 1,
+    "id": "flower-28"
   },
   {
     "name": "Stepenicama do kuće",
